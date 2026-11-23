@@ -1,0 +1,4 @@
+interface:
+  display_name: "美国宏观经济与美联储"
+  short_description: "先深析美国经济、融资与美联储判断的截面，再用证据解释跨期演变"
+  default_prompt: "用 $fed-investment-framework 深析当前美国企业融资，看哪里受限、哪些数据能辨别供给和需求。"
