@@ -34,14 +34,20 @@
 
 正式交付前，在现有复核记录补记实际成品的版本或指纹、审读方式、实质问题的位置和修订结果。影响结论的改动标明原始证据、受影响的正文与表图、模型版本及复算结论。核对交付文件与审定版一致。详见[交付前质检](review-and-delivery.md#交付前质检)。
 
+## 逐章工作单
+
+[可直接复用的研究工作单](../assets/report-brief.md)包含项目边界、逐章证据与图表位置及最终复读三部分。一个公司用一份；已有章 memo 可以承载对应内容。开始时填公司对象和拟查材料，证据找出后填观察、图表和下游约束。经济单元多时在第四章增加行，给分部图与集团增量调节各自的位置。治理章节常以表格为主，实际 Word 中能看清权限、日期和结果就可计入。
+
+例如，安装承包商的合同显示同一客户另付换件费，可用于第一章说明收费关系。若公司未披露备件利润率，这个案例尚不足以在第四章拆出分部利润。底稿把收入分类与利润披露范围分开，后面的预测就不会把个案升级为集团利润率假设。
+
 ## 可选检查点脚本
 
 [research_checkpoint.py](../scripts/research_checkpoint.py) 仅用 Python 3.10+ 标准库运行，可初始化、检查或保存状态快照，不读取其他 skill。路径从实际安装位置取得，`--company-root` 指向用户项目目录；以下假定当前目录已是本 skill 根目录：
 
 ```sh
 python3 scripts/research_checkpoint.py init --company-root /path/to/company-project --as-of YYYY-MM-DD
-python3 scripts/research_checkpoint.py check --company-root /path/to/company-project --require-reading-review
-python3 scripts/research_checkpoint.py snapshot --company-root /path/to/company-project --require-reading-review
+python3 scripts/research_checkpoint.py check --company-root /path/to/company-project
+python3 scripts/research_checkpoint.py snapshot --company-root /path/to/company-project
 ```
 
 替换示例参数。`init` 不覆盖已有文件，也不自动创建空白章节。使用 `schema_version: 2`；章状态可为 `pending / in_progress / complete / partial / blocked / not_applicable`。实际工作开始才登记章节，其字段如下：
@@ -68,6 +74,6 @@ python3 scripts/research_checkpoint.py snapshot --company-root /path/to/company-
 
 改稿后旧哈希失效，将章设为 `in_progress`、复核设为 `pending`，复核新版再记录通过。图片与插入尺寸变更由现有阅读记录追踪，脚本不会自动判断图义。
 
-`check --require-reading-review` 只检查登记状态、依赖版本和文件一致性。空章集合或进行中的状态也可能通过；它不证明研究完整、审阅真实、证据正确或 Word 可读。正式完成仍须将约定章序与实际正文、图像和复核记录逐项核对。
+`check` 只检查登记状态、依赖版本和文件一致性。空章集合或进行中的状态也可能通过；它不证明研究完整、审阅真实、证据正确或 Word 可读。正式完成仍须将约定章序与实际正文、图像和复核记录逐项核对。
 
 `snapshot` 保存当时的状态、恢复摘要以及引用文件的 SHA-256 清单。引用正文和图像只有指纹，不是完整备份；需要回溯全文时保留项目自己的版本历史或独立归档。不要把快照目录称作可恢复全部内容的备份。

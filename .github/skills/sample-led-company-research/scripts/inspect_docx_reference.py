@@ -5,6 +5,7 @@ Default: compact structural JSON. --paragraph-range START:END additionally retur
 selected top-level body paragraphs (1-based, inclusive, including empty ones).
 --extract-images OUTPUT_DIR exports embedded main-body DrawingML raster pictures
 and an index of their placement. It does not render pages or read image text.
+--chapter-evidence maps inline evidence and uninterrupted text by heading path.
 Uses only Python's standard library and never modifies the source file.
 """
 
@@ -26,6 +27,7 @@ NS = {
     "wp": "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
     "pic": "http://schemas.openxmlformats.org/drawingml/2006/picture",
+    "c": "http://schemas.openxmlformats.org/drawingml/2006/chart",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
     "rel": "http://schemas.openxmlformats.org/package/2006/relationships",
 }
@@ -44,31 +46,35 @@ def clipped_text(text: str) -> str:
     return text if len(text) <= 180 else text[:179] + "…"
 
 
-def paragraph_pictures(paragraph: ET.Element) -> Iterator[tuple[ET.Element, str]]:
-    """Yield a drawing frame and image relationship within this paragraph."""
+def paragraph_frames(paragraph: ET.Element) -> Iterator[ET.Element]:
     for element in paragraph:
         if element.tag == W + "drawing":
             for frame in element:
-                if frame.tag not in {WP + "inline", WP + "anchor"}:
-                    continue
-                for blip in frame.findall(".//pic:pic/pic:blipFill/a:blip", NS):
-                    yield frame, blip.get(EMBED, "")
+                if frame.tag in {WP + "inline", WP + "anchor"}:
+                    yield frame
         elif element.tag not in {W + "p", W + "object"}:
-            yield from paragraph_pictures(element)
+            yield from paragraph_frames(element)
 
 
-def media_relationships(archive: ZipFile) -> dict[str, str]:
+def paragraph_pictures(paragraph: ET.Element) -> Iterator[tuple[ET.Element, str]]:
+    """Yield a drawing frame and image relationship within this paragraph."""
+    for frame in paragraph_frames(paragraph):
+        for blip in frame.findall(".//pic:pic/pic:blipFill/a:blip", NS):
+            yield frame, blip.get(EMBED, "")
+
+
+def media_relationships(archive: ZipFile, kind: str = "image", folder: str = "media") -> dict[str, str]:
     rels_path = "word/_rels/document.xml.rels"
     if rels_path not in archive.namelist():
         return {}
     result = {}
     for rel in ET.fromstring(archive.read(rels_path)).findall("rel:Relationship", NS):
-        if rel.get("TargetMode", "Internal") != "Internal" or rel.get("Type") != NS["r"] + "/image":
+        if rel.get("TargetMode", "Internal") != "Internal" or rel.get("Type") != NS["r"] + "/" + kind:
             continue
         target = rel.get("Target", "")
-        if target.startswith("media/"):
+        if target.startswith(folder + "/"):
             member = "word/" + target
-        elif target.startswith("/word/media/"):
+        elif target.startswith("/word/" + folder + "/"):
             member = target[1:]
         else:
             continue
@@ -200,8 +206,123 @@ def export_images(archive: ZipFile, body: ET.Element, report: dict, output_dir: 
     }
 
 
+def chapter_evidence_map(archive: ZipFile, body: ET.Element, headings: list[dict]) -> dict:
+    """Map placements, not unique media files. Keep native tables as one block."""
+    relations = media_relationships(archive)
+    charts = media_relationships(archive, "chart", "charts")
+    members = set(archive.namelist())
+    numbered = {p: n for n, p in enumerate(body.findall("w:p", NS), 1)}
+    titles = {h["paragraph"]: h for h in headings}
+
+    def figures(p: ET.Element) -> Iterator[dict]:
+        for frame in paragraph_frames(p):
+            for graphic in frame.iter():
+                if graphic.tag == "{" + NS["pic"] + "}pic":
+                    blip = graphic.find("pic:blipFill/a:blip", NS)
+                    member = relations.get(blip.get(EMBED, "")) if blip is not None else None
+                    kind = "picture"
+                elif graphic.tag == "{" + NS["c"] + "}chart":
+                    member = charts.get(graphic.get("{" + NS["r"] + "}id", ""))
+                    kind = "chart"
+                else:
+                    continue
+                if member in members:
+                    yield {"kind": kind, "source_part": member, "word_inserted_size": picture_size(frame)}
+
+    sections = []
+    heading_path = []
+    section = {"heading_path": [], "heading_paragraph": None, "items": []}
+    pending_text = None
+    previous_text = None
+    needs_following = []
+    for block_id, block in enumerate(body, 1):
+        if block.tag not in {W + "p", W + "tbl"}:
+            continue
+        number = numbered.get(block)
+        heading = titles.get(number)
+        if heading is not None:
+            if section["heading_path"] or section["items"]:
+                sections.append(section)
+            while heading_path and heading_path[-1]["level"] >= heading["level"]:
+                heading_path.pop()
+            heading_path.append(heading)
+            section = {
+                "heading_path": [h["text"] for h in heading_path],
+                "heading_paragraph": number,
+                "items": [],
+            }
+            pending_text = previous_text = None
+            needs_following.clear()
+
+        placement_items = []
+        raw = ""
+        if block.tag == W + "tbl":
+            rows = block.findall("w:tr", NS)
+            cells = rows[0].findall("w:tc", NS) if rows else []
+            table = {
+                "kind": "table",
+                "rows": len(rows),
+                "first_row": [clipped_text(paragraph_text(cell)) for cell in cells],
+                "nested_tables": len(block.findall(".//w:tbl", NS)),
+                "contained_figures": [],
+            }
+            for row_index, row in enumerate(rows, 1):
+                for col_index, cell in enumerate(row.findall("w:tc", NS), 1):
+                    for cell_p in cell.iter(W + "p"):
+                        for figure in figures(cell_p):
+                            table["contained_figures"].append({
+                                "outer_row": row_index, "outer_cell": col_index, **figure,
+                            })
+            placement_items.append(table)
+        else:
+            raw = paragraph_text(block).strip()
+            for figure in figures(block):
+                placement_items.append({"paragraph": number, "paragraph_text": clipped_text(raw) or None, **figure})
+
+        snippet = None
+        if raw and heading is None:
+            snippet = {"paragraph": number, "text": clipped_text(raw)}
+            for prior in needs_following:
+                prior["following_text"] = snippet
+            needs_following.clear()
+        if placement_items:
+            pending_text = None
+            for item in placement_items:
+                item.update(body_block=block_id, previous_text=previous_text, following_text=None)
+                section["items"].append(item)
+                needs_following.append(item)
+        elif snippet is not None:
+            if pending_text is None:
+                pending_text = {"kind": "text_span", "start_paragraph": number, "end_paragraph": number,
+                                "text_paragraphs": 0, "characters": 0,
+                                "longest_paragraph": number, "longest_characters": 0}
+                section["items"].append(pending_text)
+            pending_text["end_paragraph"] = number
+            pending_text["text_paragraphs"] += 1
+            pending_text["characters"] += len(raw)
+            if len(raw) > pending_text["longest_characters"]:
+                pending_text.update(longest_paragraph=number, longest_characters=len(raw))
+        if snippet is not None:
+            previous_text = snippet
+    if section["heading_path"] or section["items"]:
+        sections.append(section)
+    return {
+        "limitations": (
+            "Top-level main-body paragraphs and native tables in XML order. An empty heading_path "
+            "denotes content before the first recognized heading, or a document without headings. "
+            "Graphics are embedded DrawingML pictures and standard native OOXML charts. Legacy VML, "
+            "external pictures and wrapped or non-body blocks are outside scope. Table figures belong only to the table. "
+            "Text neighbors are nonempty top-level paragraphs in the same heading section. Text spans "
+            "include captions, exclude headings and ignore empty paragraphs. Character counts locate "
+            "passages for reading; they do not assess quality."
+        ),
+        "sections": sections,
+    }
+
+
 def inspect_docx(
-    path: Path, paragraph_range: tuple[int, int] | None = None, extract_images: Path | None = None
+    path: Path, paragraph_range: tuple[int, int] | None = None, extract_images: Path | None = None,
+    *, chapter_evidence: bool = False,
 ) -> dict:
     raw = path.read_bytes()
     with ZipFile(path) as archive:
@@ -269,6 +390,8 @@ def inspect_docx(
             result["paragraphs"] = selected
         if extract_images is not None:
             result["image_extraction"] = export_images(archive, body, result, extract_images)
+        if chapter_evidence:
+            result["chapter_evidence"] = chapter_evidence_map(archive, body, headings)
         return result
 
 
@@ -287,9 +410,15 @@ def main() -> int:
         "--extract-images", type=Path, metavar="OUTPUT_DIR",
         help="export embedded body raster pictures and index.json to a new or empty directory",
     )
+    parser.add_argument(
+        "--chapter-evidence", "--evidence-map", action="store_true",
+        help="map actual picture and chart placements, tables and surrounding text spans by heading path",
+    )
     args = parser.parse_args()
     try:
-        result = inspect_docx(args.docx, args.paragraph_range, args.extract_images)
+        result = inspect_docx(
+            args.docx, args.paragraph_range, args.extract_images, chapter_evidence=args.chapter_evidence
+        )
     except (OSError, ValueError, KeyError, BadZipFile, ET.ParseError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

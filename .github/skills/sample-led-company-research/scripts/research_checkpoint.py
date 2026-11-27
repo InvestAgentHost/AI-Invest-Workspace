@@ -151,16 +151,13 @@ def reading_review(chapter: dict) -> dict | None:
     return review
 
 
-def validate_state(root: Path, raw: bytes, *, require_reading_review: bool = False) -> tuple[dict, dict[str, Path]]:
+def validate_state(root: Path, raw: bytes) -> tuple[dict, dict[str, Path]]:
     state = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
     required = {"schema_version", "as_of", "current_chapter", "references", "chapters"}
     if not isinstance(state, dict) or not required <= state.keys():
         raise ValueError(f"{STATE} requires: {', '.join(sorted(required))}")
-    version = state["schema_version"]
-    if type(version) is not int or version not in (1, 2):
-        raise ValueError("schema_version must be 1 or 2")
-    if version == 1 and require_reading_review:
-        raise ValueError("schema_version 1 has no reading review validation; migrate to schema_version 2")
+    if type(state["schema_version"]) is not int or state["schema_version"] != 2:
+        raise ValueError("schema_version must be 2 to validate chapter reading reviews")
     cutoff = iso_date(state["as_of"])
     if not isinstance(state["chapters"], list):
         raise ValueError("chapters must be a list")
@@ -201,11 +198,10 @@ def validate_state(root: Path, raw: bytes, *, require_reading_review: bool = Fal
         paths.update(string_list(chapter["artifacts"], f"{name}.artifacts"))
         if not isinstance(chapter["depends_on"], dict):
             raise ValueError(f"{name}.depends_on must map chapter IDs to recorded revisions")
-        if version == 2:
-            review = reading_review(chapter)
-            if review is not None and review.get("record_path") is not None:
-                paths.add(review["record_path"])
-                reviews.append((chapter, review))
+        review = reading_review(chapter)
+        if review is not None and review.get("record_path") is not None:
+            paths.add(review["record_path"])
+            reviews.append((chapter, review))
         by_id[name] = chapter
 
     current = state["current_chapter"]
@@ -262,14 +258,12 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def read_checkpoint(
-    root: Path, *, require_reading_review: bool = False
-) -> tuple[bytes, bytes, dict, dict[str, Path]]:
+def read_checkpoint(root: Path) -> tuple[bytes, bytes, dict, dict[str, Path]]:
     raw_state = file_path(root, STATE).read_bytes()
     resume = file_path(root, RESUME).read_bytes()
     if not resume.decode("utf-8").strip():
         raise ValueError(f"{RESUME} is empty")
-    state, files = validate_state(root, raw_state, require_reading_review=require_reading_review)
+    state, files = validate_state(root, raw_state)
     return raw_state, resume, state, files
 
 
@@ -303,12 +297,6 @@ def main() -> int:
         subparser.add_argument("--company-root", required=True, type=Path)
         if command == "init":
             subparser.add_argument("--as-of", required=True, metavar="YYYY-MM-DD")
-        else:
-            subparser.add_argument(
-                "--require-reading-review",
-                action="store_true",
-                help="reject legacy schema_version 1, which does not validate reading reviews",
-            )
     args = parser.parse_args()
     try:
         root = args.company_root.resolve(strict=True)
@@ -317,9 +305,7 @@ def main() -> int:
         if args.command == "init":
             initialize(root, args.as_of)
         else:
-            raw, resume, state, files = read_checkpoint(root, require_reading_review=args.require_reading_review)
-            if state["schema_version"] == 1:
-                print("research_checkpoint: legacy schema_version 1; reading reviews were not validated", file=sys.stderr)
+            raw, resume, state, files = read_checkpoint(root)
             if args.command == "check":
                 print(f"OK: {len(state['chapters'])} chapter(s), {len(files)} local reference(s), as of {state['as_of']}")
             else:

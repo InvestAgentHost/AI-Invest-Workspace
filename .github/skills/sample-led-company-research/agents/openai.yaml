@@ -1,4 +1,4 @@
 interface:
   display_name: "样本范式公司深研"
-  short_description: "参考研究样本逐章深研，在中文 Word 报告中给出盈利预测和现价估值判断"
-  default_prompt: "请使用 $sample-led-company-research，参考 GGG、ALLE、COCO 的论证方式，对指定公司逐章深研并交付中文 Word，含逐年盈利预测、合理价值区间及现价贵便宜判断。"
+  short_description: "按 CSU 图文版的七章标准逐章取证、制图和审稿，交付中文 Word 投资研究"
+  default_prompt: "请使用 $sample-led-company-research，按 CSU 图文版的七章规范和 GGG、ALLE、COCO 样本的图文写法研究指定公司。先厘清产品、客户和资金关系，逐章查证并就近配图表。主体完成后推导盈利与现价估值，最后写首页并交付 Word。"
