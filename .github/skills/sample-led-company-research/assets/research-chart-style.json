@@ -8,17 +8,18 @@
     "MicrosoftYaHei"
   ],
   "colors": {
-    "text": "#244559",
-    "muted": "#627D90",
-    "grid": "#E2EBF0",
+    "text": "#203745",
+    "muted": "#4C626F",
+    "grid": "#E2E9EE",
     "blue": "#24577C",
-    "blue_light": "#D8E7F0",
-    "teal": "#23868A",
+    "blue_light": "#DCE8F0",
+    "teal": "#216E68",
     "teal_light": "#ABD0CA",
     "orange": "#DCA658",
-    "negative": "#C98C7C",
-    "purple": "#9584AF",
-    "gray": "#B5C2CA"
+    "negative": "#9B4C3C",
+    "purple": "#766996",
+    "gray": "#7D8C97",
+    "recent_panel": "#F1F6F8"
   },
   "font_sizes": {
     "title": 16,
@@ -26,15 +27,37 @@
     "body": 9,
     "tick": 8.5,
     "label": 8.5,
-    "footnote": 7.5
+    "footnote": 8.5
   },
   "figure": {
-    "width_inches": 7.28,
+    "width_inches": 6.6,
     "height_inches": 6.3,
     "dpi": 300,
     "left": 0.1,
     "right": 0.97,
-    "top": 0.8,
-    "bottom": 0.16
+    "top": 0.82,
+    "bottom": 0.13
+  },
+  "series_colors": {
+    "revenue": "blue",
+    "profit": "teal",
+    "increase": "teal",
+    "decrease": "negative",
+    "total": "blue",
+    "reference": "gray"
+  },
+  "word_table": {
+    "chinese_font": "DengXian",
+    "latin_font": "Aptos",
+    "font_size_pt": 9.5,
+    "note_size_pt": 9,
+    "text": "#14242E",
+    "header_fill": "#E9F0F4",
+    "group_fill": "#F5F8FA",
+    "emphasis_fill": "#DCE8F0",
+    "grid": "#D9D9D9",
+    "border_size_eighth_pt": 4,
+    "vertical_padding_twips": 70,
+    "horizontal_padding_twips": 105
   }
 }

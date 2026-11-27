@@ -196,6 +196,10 @@ class ChartTheme:
     def __init__(self, work_dir, style_path=None, font_path=None, font_verification=None):
         self.style = json.loads(Path(style_path or _STYLE).read_text(encoding="utf-8"))
         self.colors, self.font_sizes = self.style["colors"], self.style["font_sizes"]
+        self.series_colors = {
+            name: self.colors[color]
+            for name, color in self.style.get("series_colors", {}).items()
+        }
         self.font_path, self.font_identity = _select_font(
             work_dir, self.style["font_preferences"], font_path, font_verification
         )
@@ -238,8 +242,33 @@ class ChartTheme:
             label.set_color(self.colors["muted"])
             label.set_fontsize(self.font_sizes["body"])
         ax.set_prop_cycle(color=[self.colors[key] for key in
-                                ("blue", "teal", "orange", "purple", "negative", "gray")])
+                                ("blue", "teal", "purple", "orange", "gray")])
         return ax
+
+    def time_panels(self, fig, rows, period_counts=(10, 4)):
+        """Create aligned rows for one or two independent time windows.
+
+        A column shares period labels across rows. Amount and rate axes keep
+        their own vertical units. The caller supplies labels and plots.
+        """
+        axes = fig.subplots(
+            nrows=rows,
+            ncols=len(period_counts),
+            sharex="col",
+            squeeze=False,
+            gridspec_kw={
+                "width_ratios": [max(3, count) for count in period_counts],
+                "wspace": .25,
+                "hspace": .44,
+            },
+        )
+        for axis in axes.flat:
+            self.axes(axis)
+        recent_panel_color = self.colors.get("recent_panel")
+        if len(period_counts) == 2 and recent_panel_color:
+            for axis in axes[:, 1]:
+                axis.set_facecolor(recent_panel_color)
+        return axes
 
     def _pin_and_check(self, fig):
         texts, used = [], set()
