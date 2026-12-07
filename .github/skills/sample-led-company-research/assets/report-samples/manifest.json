@@ -29,6 +29,16 @@
       "usage": "method and presentation reference only; not target-company evidence",
       "source_kind": "user-provided report",
       "original_filename": "COCO.docx"
+    },
+    {
+      "sample": "DCI",
+      "retained_path": "assets/report-samples/DCI.docx",
+      "bytes": 26196964,
+      "sha256": "851e4f666e58c9b32e786e5ddbba1d0bfd0f9af111d576215e907e3251ad869a",
+      "usage": "method and presentation reference only; not target-company evidence",
+      "source_kind": "user-selected Workspace research report",
+      "original_filename": "DCI.docx",
+      "retained_at": "2026-12-01"
     }
   ]
 }

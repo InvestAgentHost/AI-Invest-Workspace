@@ -1,6 +1,6 @@
 # 公司投资逻辑跟踪入口
 
-当前索引版本为 2026-11-17-v1。各公司研究日期、成功覆盖点和调度分别记录。GGG、ALLE 和 COCO 的最新跟踪入口见文末。
+当前索引版本为 2026-12-02-v1。各公司研究日期、成功覆盖点和调度分别记录。最新接入记录见文末。
 
 | 公司 | 独立规则 | 当前保留基线 | 模型边界 |
 |---|---|---|---|
@@ -89,3 +89,19 @@ PEP于2026-11-03纳入原合并日报，当前跟踪池为ADSK、KO、LIN、MCD�
 | COCO / US | [深度研究归档](COCO-vita-coco/archive.md) · [独立规则](COCO-vita-coco/tracking/rules.md) · [2026-11-17 基线](COCO-vita-coco/tracking/baselines/2026-11-17.md) | 已归档深度报告，继续跟踪。报告判断为长期跟踪、等待价格回落。重点为品牌动销与供给交付、Copra 扩产及客户留存、正常化盈利与现金转换。报告与主底稿只读。 |
 
 当前本地规则 `2026-11-17-v1` 承接 V1、V2，云端同步待核对。既有合并日报的时间与交付约定沿用历史记录。本轮核对归档材料和指定原始来源，逐来源公开信息扫描覆盖点留待实际运行记录。[人工决定记录](COCO-vita-coco/tracking/decisions.md)
+
+## 2026-12-01 DCI 深度研究接入
+
+| 公司/市场 | 跟踪入口 | 状态与权限 |
+|---|---|---|
+| DCI / US NYSE | [跟踪规则](DCI-donaldson/tracking/rules.md) · [保留基线](DCI-donaldson/tracking/baselines/2026-12-01.md) · [交接](DCI-donaldson/tracking/handoff.md) · [分析师决定](DCI-donaldson/tracking/decisions.md) | 深度研究完成，纳入既有合并日报。原 Word 和 Excel 只读，拟议重审条件仍待确认。 |
+
+跟踪移动售后与首装、原有工业修复、Facet 并表与现金回报、过程过滤口径及营运资本和偿债。云端合并日报配置已核验共十二家：ADSK、KO、LIN、MCD、OTLY、COCO、CCH、MNST、PEP、ALLE、GGG、DCI。沿用每天北京时间 08:30、原对话和正式新财报独立分析，无额外盘中提醒。早期章节的接入状态是各自日期的历史记录，不代表当前云端名单。定时任务不依赖本地文件可用。
+
+## 2026-12-02 VEEV 深度研究接入
+
+| 公司 | 跟踪资料 | 状态 |
+|---|---|---|
+| VEEV / US NYSE | [跟踪规则](VEEV-veeva-systems/tracking/rules.md) · [财报前基线](VEEV-veeva-systems/tracking/baselines/2026-12-02.md) · [交接](VEEV-veeva-systems/tracking/handoff.md) · [研究决定](VEEV-veeva-systems/tracking/decisions.md) | 纳入既有合并日报。Word 与 Excel 只读，拟议重审条件待确认。 |
+
+现行云端跟踪池共十三家：ADSK、KO、LIN、MCD、OTLY、COCO、CCH、MNST、PEP、ALLE、GGG、DCI、VEEV。仍在原对话每天北京时间 08:30 交付，正式新业绩独立分析，无额外盘中提醒。跟踪研发与质量云扩张、Vault CRM 迁移、AI 付费、利润率与每股现金流。首轮从 2026-11-24 补查；FY2027Q3 以实际披露为准，电话会定于北京时间 12 月 4 日 06:00。云端任务不依赖本地在线。
