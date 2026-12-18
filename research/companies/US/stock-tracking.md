@@ -1,6 +1,6 @@
 # 公司投资逻辑跟踪入口
 
-当前索引版本为 2026-12-02-v1。各公司研究日期、成功覆盖点和调度分别记录。最新接入记录见文末。
+当前索引版本为 2026-12-18-v1。各公司研究日期、成功覆盖点和调度分别记录。最新接入记录见文末。
 
 | 公司 | 独立规则 | 当前保留基线 | 模型边界 |
 |---|---|---|---|
@@ -105,3 +105,11 @@ PEP于2026-11-03纳入原合并日报，当前跟踪池为ADSK、KO、LIN、MCD�
 | VEEV / US NYSE | [跟踪规则](VEEV-veeva-systems/tracking/rules.md) · [财报前基线](VEEV-veeva-systems/tracking/baselines/2026-12-02.md) · [交接](VEEV-veeva-systems/tracking/handoff.md) · [研究决定](VEEV-veeva-systems/tracking/decisions.md) | 纳入既有合并日报。Word 与 Excel 只读，拟议重审条件待确认。 |
 
 现行云端跟踪池共十三家：ADSK、KO、LIN、MCD、OTLY、COCO、CCH、MNST、PEP、ALLE、GGG、DCI、VEEV。仍在原对话每天北京时间 08:30 交付，正式新业绩独立分析，无额外盘中提醒。跟踪研发与质量云扩张、Vault CRM 迁移、AI 付费、利润率与每股现金流。首轮从 2026-11-24 补查；FY2027Q3 以实际披露为准，电话会定于北京时间 12 月 4 日 06:00。云端任务不依赖本地在线。
+
+## 2026-12-18 TPL 深度研究交接
+
+| 公司 | 跟踪资料 | 状态 |
+|---|---|---|
+| TPL / US NYSE | [Dot 交接页](TPL-texas-pacific-land/tracking/handoff.md) · [跟踪规则](TPL-texas-pacific-land/tracking/rules.md) · [研究与财报前基线](TPL-texas-pacific-land/tracking/baselines/2026-12-18.md) · [研究决定](TPL-texas-pacific-land/tracking/decisions.md) | 本地材料就绪，待转交。Word 和 Excel 只读。未核验外部接入或启动调度。 |
+
+跟踪油气权益、供水区位、采出水权利金、地役权、EagleRock 每股回报、资本配置及数据中心与脱盐项目。首轮建议从美国中部时间 2026-11-04 起补查。尚无逐来源的成功覆盖点，拟议重审条件待确认。此前各节的云端名单按其记录日期理解。

@@ -154,3 +154,6 @@ research/companies/*/*/outputs/company-research-to-excel/*.xlsx
 
 # Report render and verification files stay local, including draft Word files.
 research/companies/**/outputs/qa/
+
+# Keep TPL operating metrics local.
+/research/companies/US/TPL-texas-pacific-land/outputs/operating-metrics/
