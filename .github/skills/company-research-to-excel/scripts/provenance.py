@@ -102,6 +102,14 @@ class EvidenceIndex:
                             if is_number(value) or include_missing and label in row.get("evidence", {}):
                                 yield short, row, label, value, row.get("evidence", {}).get(label, {})
             elif sheet.get("kind") == "table":
+                # Literal support schedules can carry a source column without
+                # expanding every cell into the statement provenance contract.
+                # Only tables with explicit cell_evidence participate in the
+                # independent numeric audit. This keeps reader-facing curated
+                # schedules auditable through their source column while the
+                # mapped core statements remain fully bound to raw originals.
+                if not sheet.get("cell_evidence"):
+                    continue
                 bindings = {(e["row"], e["column"]): e for e in sheet.get("cell_evidence", [])}
                 for ri, record in enumerate(sheet.get("table", [])):
                     for ci, value in enumerate(record):

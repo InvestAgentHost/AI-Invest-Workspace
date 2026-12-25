@@ -1,0 +1,59 @@
+{
+ "money_scale": 1000000,
+ "shares_scale": 1000000,
+ "unit": {
+  "row": "SEG:procedures",
+  "name": "da Vinci procedures",
+  "singular": "procedure",
+  "scale": 1000
+ },
+ "revenue": "IS:rev",
+ "recurring_revenue": [
+  "IS:rev_ia",
+  "IS:rev_services"
+ ],
+ "recurring_basis": "Sample Surgical's own definition: instruments & accessories plus services (synthetic fixture)",
+ "cost_lines": [
+  {
+   "row": "IS:cogs_product",
+   "sign": -1
+  },
+  {
+   "row": "IS:cogs_service",
+   "sign": -1
+  },
+  {
+   "row": "IS:rnd",
+   "sign": -1
+  },
+  {
+   "row": "IS:sga",
+   "sign": -1
+  }
+ ],
+ "cost_lines_complete": true,
+ "operating_income": "IS:ebit",
+ "pretax_income": "IS:pti",
+ "net_income": "IS:ni",
+ "eps_diluted": "IS:eps_dil",
+ "shares_diluted": "IS:sh_dil",
+ "cfo": "CF:cfo",
+ "capex": [
+  "CF:capex"
+ ],
+ "balance": {
+  "Receivables": "BS:ar",
+  "Inventory": "BS:inv",
+  "Payables": "BS:ap",
+  "Net PP&E": "BS:ppe"
+ },
+ "working_capital": {
+  "plus": [
+   "BS:ar",
+   "BS:inv"
+  ],
+  "minus": [
+   "BS:ap"
+  ]
+ }
+}

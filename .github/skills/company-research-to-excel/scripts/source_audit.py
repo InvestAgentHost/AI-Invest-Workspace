@@ -15,12 +15,19 @@ from model_contract import ALLOWED_FORMS, TOKEN_RE, PeriodIndex, is_number, peri
 from provenance import EvidenceIndex, source_locator
 
 def norm(text):
-    return re.sub(r"\s+", " ", str(text).replace("\xa0", " ")).strip()
+    return re.sub(r"\s+", " ", str(text).replace("\xa0", " ").replace("\u200b", "")).strip()
 
 
 def audit_number(text, normalization):
     """Independent exact-token parser; scale/sign transformations must be explained."""
     text = norm(text).replace("\u2212", "-")
+    if normalization.get("split_parenthesis") and re.fullmatch(r"\(\s*[\d,]+", text):
+        if not normalization.get("reason"):
+            raise ValueError("Split-parenthesis normalization needs an explanation")
+        multiplier, sign = normalization.get("multiplier", 1), normalization.get("sign", 1)
+        if not is_number(multiplier) or multiplier <= 0 or sign not in (-1, 1):
+            raise ValueError("Invalid normalization multiplier/sign")
+        return -float(re.sub(r"[^\d]", "", text)) * multiplier * sign
     if text in {"—", "–", "-"}:
         if normalization.get("dash_means_zero") and normalization.get("reason"):
             return 0
@@ -232,7 +239,7 @@ def audit_sources(model, workspace):
                     raise ValueError("Value coordinates do not match the shared fiscal column")
                 raw = original.cell(ti, ri, ci)
                 context = original.context_period(ti, ri, ci, ref.get("context_ref"))
-                if context:
+                if context and not row.get("native_schedule"):
                     if any(context.get(k) != ref["period"].get(k) for k in ("start", "end")):
                         raise ValueError(f"Inline-XBRL interval differs from selected fiscal period: {context}")
                 elif not ref["period_header_cells"]:
@@ -249,6 +256,12 @@ def audit_sources(model, workspace):
                     original.locator(locator)
             normalization = ref.get("normalization", {})
             if is_number(value):
+                if normalization.get("split_parenthesis"):
+                    if ref["locator_kind"] != "html_cell":
+                        raise ValueError("Split-parenthesis normalization requires an HTML cell locator")
+                    closing = original.cell(ref["html_table_index"], ref["html_row_index"], ref["html_cell_index"] + 1)
+                    if norm(closing) != ")":
+                        raise ValueError("Split-parenthesis normalization lacks an adjacent closing parenthesis")
                 actual = audit_number(raw, normalization)
                 if normalization.get("sign", 1) == -1:
                     sign_locator = ref.get("sign_locator")

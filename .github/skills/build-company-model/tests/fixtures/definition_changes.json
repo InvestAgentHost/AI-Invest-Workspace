@@ -1,0 +1,47 @@
+{
+ "company": {"name": "Sample Co", "currency": "USD", "units": "$ in millions", "model_date": "2026-11-18"},
+ "periods": {"annual": [{"label":"FY2020","end":"Dec-20"},{"label":"FY2021","end":"Dec-21"},{"label":"FY2022","end":"Dec-22"},{"label":"FY2023","end":"Dec-23"},{"label":"FY2024","end":"Dec-24"},{"label":"FY2025","end":"Dec-25"}],
+   "scrap_cols": 5,
+   "quarterly": [{"label":"1Q24","end":"Mar-24"},{"label":"2Q24","end":"Jun-24"},{"label":"3Q24","end":"Sep-24"},{"label":"4Q24","end":"Dec-24"},{"label":"1Q25","end":"Mar-25"},{"label":"2Q25","end":"Jun-25"},{"label":"3Q25","end":"Sep-25"},{"label":"4Q25","end":"Dec-25"}]},
+ "sheets": [
+  {"name":"Cover","kind":"table","table":[["Company","Sample Co"],["Purpose","Fixture for definition changes"]]},
+  {"name":"Income Statement","short":"IS","kind":"statement","contents":true,"blocks":[
+   {"title":"INCOME STATEMENT","role":"filed","rows":[
+    {"id":"rev","label":"Revenue","type":"input","style":"subtotal",
+     "values":{"FY2020":1000,"FY2021":1100,"FY2022":1200,"FY2023":1300,"FY2024":1400,"FY2025":1500,
+       "1Q24":340,"2Q24":350,"3Q24":352,"4Q24":358,"1Q25":365,"2Q25":372,"3Q25":378,"4Q25":385}},
+    {"id":"rev_yoy","label":"% growth y/y","type":"growth_yoy","of":"rev","fmt":"pct","memo":true,"indent":2},
+    {"id":"cogs","label":"Cost of sales","type":"input","indent":1,
+     "values":{"FY2020":-600,"FY2021":-650,"FY2022":-700,"FY2023":-790,"FY2024":-840,"FY2025":-890,
+       "1Q24":-205,"2Q24":-210,"3Q24":-211,"4Q24":-214,"1Q25":-218,"2Q25":-222,"3Q25":-224,"4Q25":-226},
+     "definition_changes":[{"old_basis_through":"FY2022","old_basis_through_q":null,
+       "old":"Excluded amortization of acquired intangibles (separate line)",
+       "new":"Includes amortization of acquired intangibles",
+       "source":"FY2025 10-K, Note 1 (FY2023-FY2024 restated)","old_basis_row":"cogs_fr"}]},
+    {"id":"cogs_fr","label":"Cost of sales - as first reported (earlier definition)","type":"input","indent":2,
+     "memo":true,"basis_memo_of":"cogs","values":{"FY2023":-740,"FY2024":-788}},
+    {"id":"cogs_yoy","label":"% growth y/y","type":"growth_yoy","of":"cogs","fmt":"pct","memo":true,"indent":2},
+    {"id":"amort","label":"Amortization of acquired intangibles","type":"input","indent":1,
+     "max_label":"FY2022","values":{"FY2020":-40,"FY2021":-45,"FY2022":-48},
+     "note":"Moved into cost of sales from FY2023 (FY2025 10-K)"},
+    {"id":"gp","label":"Gross profit","type":"calc","style":"subtotal","expr":"{rev}+{cogs}+{amort}",
+     "definition_changes":[{"old_basis_through":"FY2022","old_basis_through_q":null,
+       "old":"Before amortization of acquired intangibles",
+       "new":"After amortization of acquired intangibles",
+       "source":"FY2025 10-K, Note 1 (FY2023-FY2024 restated)"}]},
+    {"id":"gm","label":"Gross margin","type":"calc","fmt":"pct","memo":true,"indent":2,
+     "expr":"{gp}/{rev}","same_basis_as":"gp"},
+    {"id":"sga","label":"SG&A","type":"input","indent":1,
+     "values":{"FY2020":-200,"FY2021":-210,"FY2022":-220,"FY2023":-230,"FY2024":-240,"FY2025":-250,
+       "1Q24":-60,"2Q24":-60,"3Q24":-60,"4Q24":-60,"1Q25":-62,"2Q25":-62,"3Q25":-63,"4Q25":-63}},
+    {"id":"ebit_rep","label":"Operating income","type":"input","style":"total",
+     "values":{"FY2020":160,"FY2021":195,"FY2022":232,"FY2023":280,"FY2024":320,"FY2025":360,
+       "1Q24":75,"2Q24":80,"3Q24":81,"4Q24":84,"1Q25":85,"2Q25":88,"3Q25":91,"4Q25":96}},
+    {"id":"chk_ebit","label":"check: operating income vs components","type":"check","expr":"{gp}+{sga}-{ebit_rep}"},
+    {"type":"spacer"},
+    {"type":"label","label":"Former line items"},
+    {"id":"old_other","label":"Other operating items (reported until FY2021)","type":"input","indent":1,
+     "max_label":"FY2021","collapsed":true,"values":{"FY2020":-3,"FY2021":-2}}
+   ]}]}
+ ]
+}

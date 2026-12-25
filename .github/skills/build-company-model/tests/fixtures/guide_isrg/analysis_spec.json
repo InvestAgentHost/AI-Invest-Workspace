@@ -1,0 +1,12 @@
+{
+ "company_name": "Intuitive Surgical, Inc.",
+ "guide_coverage": {
+  "reason": "archive_start",
+  "note": "full-year outlook first appears in the 23 Jan 2025 release; the Q4 releases scanned for 2008, 2015-2016 and 2020-2024 have none, and the FY2024 guide was given on the call (Q4 2024 call: 'at the lower end of our spend guidance'); call transcripts reachable through FocusAlpha start in 2024",
+  "metrics": {}
+ },
+ "guide_metric_order": [
+  "procedure_growth",
+  "gross_margin"
+ ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Company Model (Codex)"
+  short_description: "Clean financial histories with every blank cell explained"
+  default_prompt: "Use $build-company-model to build or update a clean, sell-side-style historical model for <TICKER>, with complete statements and notes, one continuous row per line item with definition changes shaded and explained, collapsed check rows with a visible pass/fail summary, repeatedly disclosed operating KPIs, every blank cell explained on the Blank Cell Audit sheet, pre-spin sources where applicable, and verified Excel delivery. Codex version: research jobs run as fresh codex exec workers via scripts/codex_workers.py; read references/codex-routes.md first, and save every FocusAlpha result as references/codex-save.md says."

@@ -1,0 +1,510 @@
+{
+ "company": {
+  "name": "Sample Surgical",
+  "currency": "USD",
+  "units": "$ in millions",
+  "model_date": "2026-11-18"
+ },
+ "periods": {
+  "annual": [
+   {
+    "label": "FY2021",
+    "end": "Dec-21"
+   },
+   {
+    "label": "FY2022",
+    "end": "Dec-22"
+   },
+   {
+    "label": "FY2023",
+    "end": "Dec-23"
+   },
+   {
+    "label": "FY2024",
+    "end": "Dec-24"
+   },
+   {
+    "label": "FY2025",
+    "end": "Dec-25"
+   }
+  ],
+  "scrap_cols": 5,
+  "quarterly": [
+   {
+    "label": "1Q24",
+    "end": "1Q24"
+   },
+   {
+    "label": "2Q24",
+    "end": "2Q24"
+   },
+   {
+    "label": "3Q24",
+    "end": "3Q24"
+   },
+   {
+    "label": "4Q24",
+    "end": "4Q24"
+   },
+   {
+    "label": "1Q25",
+    "end": "1Q25"
+   },
+   {
+    "label": "2Q25",
+    "end": "2Q25"
+   },
+   {
+    "label": "3Q25",
+    "end": "3Q25"
+   },
+   {
+    "label": "4Q25",
+    "end": "4Q25"
+   }
+  ]
+ },
+ "sheets": [
+  {
+   "name": "Cover",
+   "kind": "table",
+   "table": [
+    [
+     "Company",
+     "Sample Surgical (test fixture)"
+    ]
+   ]
+  },
+  {
+   "name": "Income Statement",
+   "short": "IS",
+   "kind": "statement",
+   "contents": true,
+   "blocks": [
+    {
+     "title": "INCOME STATEMENT",
+     "rows": [
+      {
+       "id": "rev_systems",
+       "label": "Systems revenue",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": 1200,
+        "FY2022": 1250,
+        "FY2023": 1300,
+        "FY2024": 1400,
+        "FY2025": 1500,
+        "1Q24": 330,
+        "2Q24": 340,
+        "3Q24": 360,
+        "4Q24": 370,
+        "1Q25": 360,
+        "2Q25": 370,
+        "3Q25": 380,
+        "4Q25": 390
+       }
+      },
+      {
+       "id": "rev_ia",
+       "label": "Instruments and accessories revenue",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": 3200,
+        "FY2022": 3500,
+        "FY2023": 3900,
+        "FY2024": 4400,
+        "FY2025": 5000,
+        "1Q24": 1050,
+        "2Q24": 1080,
+        "3Q24": 1120,
+        "4Q24": 1150,
+        "1Q25": 1200,
+        "2Q25": 1230,
+        "3Q25": 1270,
+        "4Q25": 1300
+       }
+      },
+      {
+       "id": "rev_services",
+       "label": "Services revenue",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": 900,
+        "FY2022": 950,
+        "FY2023": 1000,
+        "FY2024": 1100,
+        "FY2025": 1200,
+        "1Q24": 270,
+        "2Q24": 280,
+        "3Q24": 270,
+        "4Q24": 280,
+        "1Q25": 290,
+        "2Q25": 300,
+        "3Q25": 300,
+        "4Q25": 310
+       }
+      },
+      {
+       "id": "rev",
+       "label": "Total revenue",
+       "type": "input",
+       "style": "subtotal",
+       "values": {
+        "FY2021": 5300,
+        "FY2022": 5700,
+        "FY2023": 6200,
+        "FY2024": 6900,
+        "FY2025": 7700,
+        "1Q24": 1650,
+        "2Q24": 1700,
+        "3Q24": 1750,
+        "4Q24": 1800,
+        "1Q25": 1850,
+        "2Q25": 1900,
+        "3Q25": 1950,
+        "4Q25": 2000
+       }
+      },
+      {
+       "id": "cogs_product",
+       "label": "Cost of product revenue",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": -1300,
+        "FY2022": -1450,
+        "FY2023": -1600,
+        "FY2024": -1800,
+        "FY2025": -2050,
+        "1Q24": -430,
+        "2Q24": -445,
+        "3Q24": -455,
+        "4Q24": -470,
+        "1Q25": -490,
+        "2Q25": -505,
+        "3Q25": -520,
+        "4Q25": -535
+       },
+       "definition_changes": [
+        {
+         "old_basis_through": "FY2022",
+         "old_basis_through_q": null,
+         "old": "Excluded amortization of acquired intangibles",
+         "new": "Includes amortization of acquired intangibles",
+         "source": "FY2024 10-K, Note 2"
+        }
+       ]
+      },
+      {
+       "id": "cogs_service",
+       "label": "Cost of service revenue",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": -350,
+        "FY2022": -370,
+        "FY2023": -390,
+        "FY2024": -420,
+        "FY2025": -450,
+        "1Q24": -100,
+        "2Q24": -105,
+        "3Q24": -105,
+        "4Q24": -110,
+        "1Q25": -110,
+        "2Q25": -112,
+        "3Q25": -113,
+        "4Q25": -115
+       }
+      },
+      {
+       "id": "rnd",
+       "label": "Research and development",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": -600,
+        "FY2022": -650,
+        "FY2023": -720,
+        "FY2024": -800,
+        "FY2025": -880,
+        "1Q24": -195,
+        "2Q24": -200,
+        "3Q24": -200,
+        "4Q24": -205,
+        "1Q25": -215,
+        "2Q25": -220,
+        "3Q25": -220,
+        "4Q25": -225
+       }
+      },
+      {
+       "id": "sga",
+       "label": "Selling, general and administrative",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": -1300,
+        "FY2022": -1400,
+        "FY2023": -1500,
+        "FY2024": -1650,
+        "FY2025": -1800,
+        "1Q24": -400,
+        "2Q24": -410,
+        "3Q24": -415,
+        "4Q24": -425,
+        "1Q25": -440,
+        "2Q25": -445,
+        "3Q25": -455,
+        "4Q25": -460
+       }
+      },
+      {
+       "id": "ebit",
+       "label": "Income from operations",
+       "type": "input",
+       "style": "subtotal",
+       "values": {
+        "FY2021": 1750,
+        "FY2022": 1830,
+        "FY2023": 1990,
+        "FY2024": 2230,
+        "FY2025": 2520,
+        "1Q24": 525,
+        "2Q24": 540,
+        "3Q24": 575,
+        "4Q24": 590,
+        "1Q25": 595,
+        "2Q25": 618,
+        "3Q25": 642,
+        "4Q25": 665
+       }
+      },
+      {
+       "id": "other",
+       "label": "Interest and other income, net",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": 50,
+        "FY2022": 40,
+        "FY2023": 60,
+        "FY2024": 70,
+        "FY2025": 80
+       }
+      },
+      {
+       "id": "pti",
+       "label": "Income before taxes",
+       "type": "input",
+       "style": "subtotal",
+       "values": {
+        "FY2021": 1800,
+        "FY2022": 1870,
+        "FY2023": 2050,
+        "FY2024": 2300,
+        "FY2025": 2600
+       }
+      },
+      {
+       "id": "tax",
+       "label": "Income tax expense",
+       "type": "input",
+       "indent": 1,
+       "values": {
+        "FY2021": -270,
+        "FY2022": -290,
+        "FY2023": -310,
+        "FY2024": -350,
+        "FY2025": -400
+       }
+      },
+      {
+       "id": "ni",
+       "label": "Net income",
+       "type": "input",
+       "style": "total",
+       "values": {
+        "FY2021": 1530,
+        "FY2022": 1580,
+        "FY2023": 1740,
+        "FY2024": 1950,
+        "FY2025": 2200
+       }
+      },
+      {
+       "id": "sh_dil",
+       "label": "Diluted shares (millions)",
+       "type": "input",
+       "fmt": "num1",
+       "values": {
+        "FY2021": 360,
+        "FY2022": 358,
+        "FY2023": 356,
+        "FY2024": 355,
+        "FY2025": 354
+       }
+      },
+      {
+       "id": "eps_dil",
+       "label": "Diluted EPS",
+       "type": "input",
+       "fmt": "ps",
+       "values": {
+        "FY2021": 4.25,
+        "FY2022": 4.41,
+        "FY2023": 4.89,
+        "FY2024": 5.49,
+        "FY2025": 6.21
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Balance Sheet",
+   "short": "BS",
+   "kind": "statement",
+   "contents": true,
+   "blocks": [
+    {
+     "title": "BALANCE SHEET",
+     "rows": [
+      {
+       "id": "ar",
+       "label": "Accounts receivable",
+       "type": "input",
+       "values": {
+        "FY2021": 800,
+        "FY2022": 850,
+        "FY2023": 900,
+        "FY2024": 1000,
+        "FY2025": 1150
+       }
+      },
+      {
+       "id": "inv",
+       "label": "Inventory",
+       "type": "input",
+       "values": {
+        "FY2021": 700,
+        "FY2022": 750,
+        "FY2023": 800,
+        "FY2024": 900,
+        "FY2025": 1000
+       }
+      },
+      {
+       "id": "ppe",
+       "label": "Property and equipment, net",
+       "type": "input",
+       "values": {
+        "FY2021": 2500,
+        "FY2022": 2800,
+        "FY2023": 3200,
+        "FY2024": 3900,
+        "FY2025": 4600
+       }
+      },
+      {
+       "id": "ap",
+       "label": "Accounts payable",
+       "type": "input",
+       "values": {
+        "FY2021": 200,
+        "FY2022": 210,
+        "FY2023": 220,
+        "FY2024": 250,
+        "FY2025": 280
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cash Flow",
+   "short": "CF",
+   "kind": "statement",
+   "contents": true,
+   "blocks": [
+    {
+     "title": "CASH FLOW",
+     "rows": [
+      {
+       "id": "cfo",
+       "label": "Net cash from operating activities",
+       "type": "input",
+       "style": "subtotal",
+       "values": {
+        "FY2021": 1900,
+        "FY2022": 2000,
+        "FY2023": 2200,
+        "FY2024": 2500,
+        "FY2025": 2900
+       }
+      },
+      {
+       "id": "capex",
+       "label": "Purchases of property and equipment",
+       "type": "input",
+       "values": {
+        "FY2021": -300,
+        "FY2022": -400,
+        "FY2023": -500,
+        "FY2024": -900,
+        "FY2025": -1000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Segments",
+   "short": "SEG",
+   "kind": "statement",
+   "contents": true,
+   "blocks": [
+    {
+     "title": "SEGMENTS",
+     "rows": [
+      {
+       "id": "procedures",
+       "label": "da Vinci procedures (thousands)",
+       "type": "input",
+       "values": {
+        "FY2021": 1600,
+        "FY2022": 1800,
+        "FY2023": 2000,
+        "FY2024": 2300,
+        "FY2025": 2650,
+        "1Q24": 550,
+        "2Q24": 570,
+        "3Q24": 580,
+        "4Q24": 600,
+        "1Q25": 630,
+        "2Q25": 650,
+        "3Q25": 670,
+        "4Q25": 700
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sources",
+   "kind": "table",
+   "table": [
+    [
+     "Test fixture",
+     "synthetic numbers"
+    ]
+   ]
+  }
+ ]
+}

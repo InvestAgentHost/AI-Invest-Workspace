@@ -55,6 +55,7 @@
 - Run vendored Gangtise scripts through the active Workspace interpreter and `tools/gangtise/run.py --output-subdir <market>/<ticker>-<slug> <skill> <script> [args...]`; do not invoke `.github/skills/gangtise-*/scripts/*.py` directly.
 - Treat `tools/gangtise/run.py` as the durable Workspace policy layer: it loads `.env` and defaults `WORK_PATH` to `sources/companies`, so replacing or updating vendored Gangtise skills cannot redirect outputs into `.github/`.
 - Update or restore vendored Gangtise skills by following `docs/gangtise-skill-update.md`; only the deterministic `tools/gangtise/normalize_skills.py` frontmatter adjustment is allowed inside `gangtise-*` directories.
+- `.github/skills/` is the source of truth. `tools/skills_sync/sync_claude_skills.py` mirrors it to user-level `~/.claude/skills/` (default; outside the repo, never in git); `--target project` also mirrors into the git-ignored `.claude/skills/`. Edit only `.github/skills/`; install the LaunchAgent via `tools/skills_sync/install_launchd.py install` for automatic sync.
 
 ## Python runtime
 

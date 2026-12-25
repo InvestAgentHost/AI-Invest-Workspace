@@ -121,7 +121,11 @@ def verify(model, workbook, workspace, agent_review=None):
                     try:
                         expected = plan.cell_value(short, row, label)
                         actual, result = ws.cell(r, ci).value, cw.cell(r, ci).value
-                        if actual != expected:
+                        if is_number(actual) and is_number(expected):
+                            same_value = math.isclose(float(actual), float(expected), rel_tol=1e-12, abs_tol=1e-12)
+                        else:
+                            same_value = actual == expected
+                        if not same_value:
                             report("FAIL", addr, f"Cell differs from model; expected {expected!r}, found {actual!r}")
                             continue
                         if not plan.layout.in_span(row, label): continue
